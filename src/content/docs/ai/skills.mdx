@@ -5,13 +5,23 @@ origin: https://svelte.dev/docs/ai/skills
 
 Это список доступных навыков, предоставляемых пакетом Svelte MCP. Навыки — это наборы инструкций, которые ИИ-агенты могут подгружать по требованию для помощи в конкретных задачах.
 
-Навыки доступны как в плагине Claude Code (устанавливается через маркетплейс), так и в плагине OpenCode (`@sveltejs/opencode`). Их также можно установить вручную в папки `.claude/skills` или `.opencode/skills`.
+Навыки доступны в плагине Claude Code, плагине Codex CLI, плагине GitHub Copilot CLI, плагине OpenCode (`@sveltejs/opencode`) и пакете для Pi (`@sveltejs/pi`). Их также можно установить вручную в папки `.claude/skills`, `.copilot/skills` или `.opencode/skills`.
 
-Вы можете скачать последние версии навыков со [страницы релизов](https://github.com/sveltejs/ai-tools/releases) репозитория или найти их в папке [`plugins/svelte/skills`](https://github.com/sveltejs/ai-tools/tree/main/plugins/svelte/skills).
+Вы можете скачать последние версии навыков со [страницы релизов](https://github.com/sveltejs/ai-tools/releases) репозитория или найти их в папке [`tools/skills`](https://github.com/sveltejs/ai-tools/tree/main/tools/skills). Для каждого навыка ниже также есть команда [`npx skills`](https://skills.sh/), которой можно установить навык в агента по вашему выбору.
+
+## Обратная связь об автоисправлении по запросу
+
+Навык `svelte-mcp-feedback` велит агенту искать возможности улучшить автоисправление MCP, когда вы исправляете ошибку в Svelte или SvelteKit, допущенную агентом. Он создаёт issue в репозитории [sveltejs/ai-tools](https://github.com/sveltejs/ai-tools) через GitHub CLI, а если CLI недоступен — открывает предзаполненную форму issue, которую вы сможете отправить.
+
+Поскольку мы хотим, чтобы это работало строго по запросу, навык не входит ни в один плагин — его нужно установить отдельно.
 
 ## `svelte-code-writer`
 
 Инструменты командной строки для поиска документации Svelte 5 и анализа кода. **ДОЛЖЕН** использоваться при создании, редактировании или анализе любого Svelte-компонента (.svelte) или Svelte-модуля (.svelte.ts/.svelte.js). По возможности этот навык следует выполнять внутри агента `svelte-file-editor` для наилучших результатов.
+
+```bash
+npx skills add sveltejs/ai-tools --skill svelte-code-writer
+```
 
 ---
 
@@ -27,13 +37,16 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 <Tabs>
   <TabItem label="На английском">
     ````markdown
-    # Svelte 5 Code Writer
+    ---
+    name: svelte-code-writer
+    description: CLI tools for Svelte 5 documentation lookup and code analysis. MUST be used whenever creating, editing or analyzing any Svelte component (`.svelte`) or Svelte module (`.svelte.ts`/`.svelte.js`). If possible, this skill should be executed within the `svelte-file-editor` subagent for optimal results.
+    ---
 
-    ## CLI Tools
+    ## CLI tools
 
     You have access to `@sveltejs/mcp` CLI for Svelte-specific assistance. Use these commands via `npx`:
 
-    ### List Documentation Sections
+    ### List documentation sections
 
     ```bash
     npx @sveltejs/mcp list-sections
@@ -41,7 +54,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 
     Lists all available Svelte 5 and SvelteKit documentation sections with titles and paths.
 
-    ### Get Documentation
+    ### Get documentation
 
     ```bash
     npx @sveltejs/mcp get-documentation "<section1>,<section2>,..."
@@ -55,7 +68,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
     npx @sveltejs/mcp get-documentation "$state,$derived,$effect"
     ```
 
-    ### Svelte Autofixer
+    ### Svelte autofixer
 
     ```bash
     npx @sveltejs/mcp svelte-autofixer "<code_or_path>" [options]
@@ -66,7 +79,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
     **Options:**
 
     - `--async` - Enable async Svelte mode (default: false)
-    - `--svelte-version` - Target version: 4 or 5 (default: 5)
+    - `--svelte-version` - Target version, ideally the full version from `package.json` (e.g. `5.16.0`) so version-specific suggestions are enabled. The major must be 4 or 5 (default: 5)
 
     **Examples:**
 
@@ -85,14 +98,17 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 
     ## Workflow
 
-    1. **Uncertain about syntax?** - Run `list-sections` then `get-documentation` for relevant topics
-    2. **Reviewing/debugging?** - Run `svelte-autofixer` on the code to detect issues
+    1. **Uncertain about syntax?** Run `list-sections` then `get-documentation` for relevant topics
+    2. **Reviewing/debugging?** Run `svelte-autofixer` on the code to detect issues
     3. **Always validate** - Run `svelte-autofixer` before finalizing any Svelte component
     ````
   </TabItem>
   <TabItem label="На русском (расход токенов больше)">
     ````markdown
-    # Написание кода на Svelte 5
+    ---
+    name: svelte-code-writer
+    description: CLI-инструменты для поиска документации Svelte 5 и анализа кода. ДОЛЖЕН использоваться при создании, редактировании или анализе любого Svelte-компонента (`.svelte`) или Svelte-модуля (`.svelte.ts`/`.svelte.js`). По возможности этот навык следует выполнять внутри агента `svelte-file-editor` для наилучших результатов.
+    ---
 
     ## CLI-инструменты
 
@@ -131,7 +147,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
     **Опции:**
 
     - `--async` — включить асинхронный режим Svelte (по умолчанию: false)
-    - `--svelte-version` — целевая версия: 4 или 5 (по умолчанию: 5)
+    - `--svelte-version` — целевая версия, лучше всего полная версия из `package.json` (например, `5.16.0`), чтобы были доступны подсказки под конкретную версию. Старшая версия должна быть 4 или 5 (по умолчанию: 5)
 
     **Примеры:**
 
@@ -163,6 +179,10 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 
 Руководство по написанию быстрого, надёжного и современного кода на Svelte. Подгружай этот навык всегда, когда работаешь в проекте на Svelte и тебя просят написать, отредактировать или проанализировать Svelte-компонент или модуль. Охватывает реактивность, обработку событий, стилизацию, интеграцию со сторонними библиотеками и многое другое.
 
+```bash
+npx skills add sveltejs/ai-tools --skill svelte-core-bestpractices
+```
+
 ---
 
 <a href="https://github.com/sveltejs/ai-tools/releases?q=svelte-core-bestpractices" target="_blank" rel="noopener noreferrer">Открыть страницу релизов</a>
@@ -175,6 +195,11 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 <Tabs>
   <TabItem label="На английском">
     ````markdown
+    ---
+    name: svelte-core-bestpractices
+    description: Guidance on writing fast, robust, modern Svelte code. Load this skill whenever in a Svelte project and asked to write/edit or analyze a Svelte component or module. Covers reactivity, event handling, styling, integration with libraries and more.
+    ---
+
     ## `$state`
 
     Only use the `$state` rune for variables that should be _reactive_ — in other words, variables that cause an `$effect`, `$derived` or template expression to update. Everything else can be a normal variable.
@@ -207,9 +232,9 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 
     Effects are an escape hatch and should mostly be avoided. In particular, avoid updating state inside effects.
 
-    - If you need to sync state to an external library such as D3, it is often neater to use [`{@attach ...}`](references/@attach.md)
+    - If you need to sync state to an external library such as D3, it is often neater to use [`{@attach ...}`](references/attach.md)
     - If you need to run some code in response to user interaction, put the code directly in an event handler or use a [function binding](references/bind.md) as appropriate
-    - If you need to log values for debugging purposes, use [`$inspect`](references/$inspect.md)
+    - If you need to log values for debugging purposes, use [`$inspect`](references/inspect.md)
     - If you need to observe something external to Svelte, use [`createSubscriber`](references/svelte-reactivity.md)
 
     Never wrap the contents of an effect in `if (browser) {...}` or similar — effects do not run on the server.
@@ -232,6 +257,10 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
     ## `$inspect.trace`
 
     `$inspect.trace` is a debugging tool for reactivity. If something is not updating properly or running more than it should you can add `$inspect.trace(label)` as the first line of an `$effect` or `$derived.by` (or any function they call) to trace their dependencies and discover which one triggered an update.
+
+    ## `#key` block
+
+    While the `#key` block is useful when you want transitions/animations to run when a certain expression changes, it can be very expensive — it unmounts every element/component inside each time, so should be used sparingly. Instead of using `#key` to cause expressions in a child component's `<script>` block to re-run, for example, consider wrapping those expressions in `$derived`.
 
     ## Events
 
@@ -258,7 +287,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 
     ## Snippets
 
-    [Snippets](references/snippet.md) are a way to define reusable chunks of markup that can be instantiated with the [`{@render ...}`](references/@render.md) tag, or passed to components as props. They must be declared within the template.
+    [Snippets](references/snippet.md) are a way to define reusable chunks of markup that can be instantiated with the [`{@render ...}`](references/render.md) tag, or passed to components as props. They must be declared within the template.
 
     ```svelte
     {#snippet greeting(name)}
@@ -330,7 +359,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 
     ## Async Svelte
 
-    If using version 5.36 or higher, you can use [await expressions](references/await-expressions.md) and [hydratable](references/hydratable.md) to use promises directly inside components. Note that these require the `experimental.async` option to be enabled in `svelte.config.js` as they are not yet considered fully stable.
+    If using version 5.36 or higher, you can use [await expressions](references/await-expressions.md) and [hydratable](references/hydratable.md) to use promises directly inside components. Note that these require the `experimental.async` option to be enabled in the plugin options in `vite.config.js` or in the `svelte.config.js` as they are not yet considered fully stable.
 
     ## Avoid legacy features
 
@@ -350,6 +379,11 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
   </TabItem>
   <TabItem label="На русском (расход токенов больше)">
     ````markdown
+    ---
+    name: svelte-core-bestpractices
+    description: Руководство по написанию быстрого, надёжного и современного кода на Svelte. Подгружай этот навык всегда, когда работаешь в проекте на Svelte и тебя просят написать, отредактировать или проанализировать Svelte-компонент или модуль. Охватывает реактивность, обработку событий, стилизацию, интеграцию со сторонними библиотеками и многое другое.
+    ---
+
     ## `$state`
 
     Используй руну `$state` только для переменных, которые должны быть _реактивными_ — то есть переменных, которые вызывают обновление `$effect`, `$derived` или выражения в шаблоне. Всё остальное может быть обычной переменной.
@@ -382,9 +416,9 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 
     Эффекты — это запасной выход, которого следует в основном избегать. В частности, избегай обновления состояния внутри эффектов.
 
-    - Если нужно синхронизировать состояние с внешней библиотекой, например D3, зачастую удобнее использовать [`{@attach ...}`](references/@attach.md)
+    - Если нужно синхронизировать состояние с внешней библиотекой, например D3, зачастую удобнее использовать [`{@attach ...}`](references/attach.md)
     - Если нужно запустить код в ответ на действие пользователя, помести код прямо в обработчик события или используй [функциональное связывание](references/bind.md) там, где это уместно
-    - Если нужно логировать значения для отладки, используй [`$inspect`](references/$inspect.md)
+    - Если нужно логировать значения для отладки, используй [`$inspect`](references/inspect.md)
     - Если нужно наблюдать за чем-то внешним по отношению к Svelte, используй [`createSubscriber`](references/svelte-reactivity.md)
 
     Никогда не оборачивай содержимое эффекта в `if (browser) {...}` и подобное — эффекты не выполняются на сервере.
@@ -407,6 +441,10 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
     ## `$inspect.trace`
 
     `$inspect.trace` — это инструмент отладки реактивности. Если что-то не обновляется должным образом или срабатывает чаще, чем нужно, добавь `$inspect.trace(label)` первой строкой в `$effect` или `$derived.by` (или в любую вызываемую ими функцию), чтобы отследить их зависимости и выяснить, какая из них вызвала обновление.
+
+    ## Блок `#key`
+
+    Блок `#key` полезен, когда нужно, чтобы переходы и анимации запускались при изменении определённого выражения, но он может быть очень дорогим — каждый раз он размонтирует все находящиеся внутри элементы и компоненты, поэтому используй его редко. Например, вместо `#key` для перезапуска выражений в блоке `<script>` дочернего компонента лучше обернуть эти выражения в `$derived`.
 
     ## События
 
@@ -433,7 +471,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 
     ## Сниппеты
 
-    [Сниппеты](references/snippet.md) — это способ определить переиспользуемые фрагменты разметки, которые можно вставлять с помощью тега [`{@render ...}`](references/@render.md) или передавать компонентам как пропсы. Они должны быть объявлены внутри шаблона.
+    [Сниппеты](references/snippet.md) — это способ определить переиспользуемые фрагменты разметки, которые можно вставлять с помощью тега [`{@render ...}`](references/render.md) или передавать компонентам как пропсы. Они должны быть объявлены внутри шаблона.
 
     ```svelte
     {#snippet greeting(name)}
@@ -505,7 +543,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 
     ## Асинхронный Svelte
 
-    Если используешь версию 5.36 или выше, можно применять [await-выражения](references/await-expressions.md) и [hydratable](references/hydratable.md) для работы с промисами прямо внутри компонентов. Обрати внимание, что для этого требуется включить опцию `experimental.async` в `svelte.config.js`, поскольку они ещё не считаются полностью стабильными.
+    Если используешь версию 5.36 или выше, можно применять [await-выражения](references/await-expressions.md) и [hydratable](references/hydratable.md) для работы с промисами прямо внутри компонентов. Обрати внимание, что для этого требуется включить опцию `experimental.async` в параметрах плагина в `vite.config.js` или в `svelte.config.js`, поскольку они ещё не считаются полностью стабильными.
 
     ## Избегай устаревших возможностей
 
@@ -521,6 +559,186 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
     - используй классы с полями `$state` для совместного использования реактивности между компонентами вместо хранилищ
     - используй `{@attach ...}` вместо `use:action`
     - используй массивы и объекты в стиле clsx в атрибутах `class` вместо директивы `class:`
+    ````
+  </TabItem>
+</Tabs>
+
+</details>
+
+## svelte-mcp-feedback
+
+Сообщай о возможностях для автоисправления Svelte MCP, когда пользователь исправляет ошибку в Svelte или SvelteKit, допущенную агентом. Используй после исправлений в компонентах .svelte, модулях .svelte.ts/.svelte.js или возможностях SvelteKit, где переиспользуемая проверка или исправление могли бы предотвратить ошибку. Не срабатывай при первоначальных запросах на реализацию, не связанных багах или личных предпочтениях в оформлении.
+
+```bash
+npx skills add sveltejs/ai-tools --skill svelte-mcp-feedback
+```
+
+---
+
+<a href="https://github.com/sveltejs/ai-tools/releases?q=svelte-mcp-feedback" target="_blank" rel="noopener noreferrer">Открыть страницу релизов</a>
+
+---
+
+<details>
+  <summary>Посмотреть содержимое навыка</summary>
+
+<Tabs>
+  <TabItem label="На английском">
+    ````markdown
+    ---
+    name: svelte-mcp-feedback
+    description: Report Svelte MCP autofixer opportunities when the user corrects a Svelte or SvelteKit mistake the agent made. Use after corrections to .svelte components, .svelte.ts/.svelte.js modules, or SvelteKit features where a reusable check or fix could prevent the mistake. Do not trigger for initial implementation requests, unrelated bugs, or personal style preferences.
+    ---
+
+    # Svelte MCP feedback
+
+    Turn a user-corrected mistake into actionable feedback for the Svelte MCP autofixer in `sveltejs/ai-tools`.
+
+    ## 1. Identify the autofixer opportunity
+
+    Use the conversation and the code you just worked on to identify:
+
+    - The incorrect code you produced and the user's correction.
+    - The Svelte or SvelteKit rule that explains the correction.
+    - A reusable code pattern the MCP could detect, and the fix or suggestion it could provide.
+
+    Include SvelteKit JavaScript/TypeScript files such as `+page.ts`, `+layout.server.ts`, `+server.ts`, `hooks.server.ts`, and `svelte.config.js`; feedback is not limited to `.svelte` files.
+
+    Only proceed if there is a concrete, generalizable Svelte/SvelteKit mistake. A changed product requirement, a personal naming preference, or an unrelated application bug does not justify an autofixer issue. If the correction is ambiguous, clarify it while continuing the user's task.
+
+    Apply the user's correction and complete the requested work. Reporting feedback should not leave the original mistake unfixed.
+
+    ## 2. Capture a minimal reproduction
+
+    Reduce the before/after code to the smallest example that preserves the mistake. Use generic names and sample data instead of copying unrelated project code, credentials, or conversation history.
+
+    If the Svelte MCP is available, check its relevant documentation and run `svelte-autofixer` on the incorrect example when it supports that file type. Record whether it missed the issue, suggested an incorrect fix, or already reported the issue and you overlooked it. Do not claim the tool missed something without checking its output. If the tool is unavailable or does not support the file type, say so; a proposed new rule can still be useful.
+
+    If an existing diagnostic already clearly covers the correction, follow it instead of opening a new-rule request. Report only a concrete gap, such as an unclear diagnostic, a wrong suggested fix, or a missed case.
+
+    Prepare a title like `Autofixer: detect <incorrect pattern>` and a Markdown body with:
+
+    1. **Summary** — the mistake and why it matters.
+    2. **Incorrect code** — a fenced minimal example with the relevant filename/file type.
+    3. **User correction / expected code** — the corrected example and a brief explanation.
+    4. **Proposed detection and fix** — the recognizable pattern, suggested transformation or guidance, and cases where a fix would be ambiguous.
+    5. **Current MCP behavior** — the actual relevant output, or explicitly "not checked" with the reason.
+    6. **Environment** — Svelte, SvelteKit, MCP, and model versions when known; do not invent missing versions.
+
+    The report is ready when a maintainer can understand the pattern and expected outcome without access to the original project.
+
+    ## 3. Open the issue
+
+    Use GitHub CLI when it is installed and authenticated. Check with `gh --version` and `gh auth status`. Always specify `--repo sveltejs/ai-tools` so the issue does not go to the user's project repository.
+
+    Search for an existing report of the same pattern:
+
+    ```sh
+    gh issue list --repo sveltejs/ai-tools --state all --search '<pattern keywords>' --limit 20
+    ```
+
+    Read likely matches with `gh issue view <number> --repo sveltejs/ai-tools`. If an issue already describes the same reproduction and expected fix, share its link instead of filing a duplicate. If a closed issue was supposedly fixed but your example still fails, describe that regression and link the old issue in the new report.
+
+    Write the issue body to a temporary Markdown file using a file-writing tool or a quoted heredoc. Pass the title as a safely quoted argument and use `--body-file` so code snippets and backticks are not interpreted by the shell:
+
+    ```sh
+    gh issue create --repo sveltejs/ai-tools --title 'Autofixer: detect <incorrect pattern>' --body-file '<temporary-body-file>'
+    ```
+
+    Capture and share the returned issue URL. Do not guess labels or assignees. If creation fails, report the failure and use the browser fallback. If the result is uncertain (for example, a network timeout after submission), check for the issue before retrying.
+
+    ### Browser fallback
+
+    If `gh` is unavailable, unauthenticated, or unable to create the issue, build a URL for:
+
+    ```text
+    https://github.com/sveltejs/ai-tools/issues/new?title=<encoded-title>&body=<encoded-body>
+    ```
+
+    Encode each query value with `encodeURIComponent`, `URLSearchParams`, or an equivalent URL encoder; do not interpolate raw Markdown into the URL. Open it using an available browser tool or the platform URL opener (`open` on macOS, `xdg-open` on Linux, or `Start-Process` in PowerShell). This opens the new-issue form with the draft filled in for the user to submit.
+
+    If the full report makes the URL too long, prefill the title and a short summary, and provide the full Markdown body for the user to paste. If no browser can be opened, provide the clickable prefilled URL and the body in the response.
+
+    Distinguish the outcome: either give the URL of the created/existing issue, or say that the draft form is ready and the user still needs to submit it. Then return to the user's original task.
+    ````
+  </TabItem>
+  <TabItem label="На русском (расход токенов больше)">
+    ````markdown
+    ---
+    name: svelte-mcp-feedback
+    description: Сообщай о возможностях для автоисправления Svelte MCP, когда пользователь исправляет ошибку в Svelte или SvelteKit, допущенную агентом. Используй после исправлений в компонентах .svelte, модулях .svelte.ts/.svelte.js или возможностях SvelteKit, где переиспользуемая проверка или исправление могли бы предотвратить ошибку. Не срабатывай при первоначальных запросах на реализацию, не связанных багах или личных предпочтениях в оформлении.
+    ---
+
+    # Обратная связь для Svelte MCP
+
+    Превращай ошибку, исправленную пользователем, в конкретную обратную связь для автоисправления Svelte MCP в `sveltejs/ai-tools`.
+
+    ## 1. Найди возможность для автоисправления
+
+    Используй переписку и код, над которым ты только что работал, чтобы определить:
+
+    - Неверный код, который ты составил, и исправление пользователя.
+    - Правило Svelte или SvelteKit, которое объясняет это исправление.
+    - Переиспользуемый паттерн кода, который MCP мог бы распознать, и исправление или подсказку, которую он мог бы дать.
+
+    Учитывай JavaScript/TypeScript-файлы SvelteKit, например `+page.ts`, `+layout.server.ts`, `+server.ts`, `hooks.server.ts` и `svelte.config.js`; обратная связь не ограничивается файлами `.svelte`.
+
+    Продолжай, только если ошибка конкретная и обобщаемая — это должна быть ошибка Svelte или SvelteKit. Изменённое требование к продукту, личное предпочтение в именовании или не связанная с Svelte ошибка приложения не повод создавать issue для автоисправления. Если исправление неоднозначно, уточни его, продолжая текущую задачу пользователя.
+
+    Примени исправление пользователя и доведи работу до конца. Отправка обратной связи не должна оставлять исходную ошибку неисправленной.
+
+    ## 2. Собери минимальный пример
+
+    Сократи код «до/после» до минимального примера, который сохраняет ошибку. Используй общие имена и демонстрационные данные вместо копирования постороннего кода проекта, учётных данных или истории переписки.
+
+    Если Svelte MCP доступен, изучи его релевантную документацию и запусти `svelte-autofixer` на неверном примере (если он поддерживает этот тип файлов). Зафиксируй, пропустил ли инструмент проблему, предложил ли неверное исправление или уже сообщил о проблеме, а ты это не заметил. Не утверждай, что инструмент что-то пропустил, не изучив его вывод. Если инструмент недоступен или не поддерживает этот тип файлов, так и скажи; новое предлагаемое правило всё равно может быть полезным.
+
+    Если существующая диагностика уже явно покрывает это исправление, следуй ей, а не создавай запрос на новое правило. Сообщай только о конкретном пробеле — например, о невнятной диагностике, неверном предложенном исправлении или пропущенном случае.
+
+    Подготовь заголовок вроде `Autofixer: detect <incorrect pattern>` и тело в Markdown со следующими пунктами:
+
+    1. **Краткое описание** — ошибка и почему она важна.
+    2. **Неверный код** — минимальный пример в ограждении с указанием имени файла или его типа.
+    3. **Исправление пользователя / ожидаемый код** — исправленный пример и краткое пояснение.
+    4. **Предлагаемое обнаружение и исправление** — узнаваемый паттерн, предлагаемое преобразование или указание и случаи, где исправление было бы неоднозначным.
+    5. **Текущее поведение MCP** — фактический релевантный вывод или явно «не проверялось» с указанием причины.
+    6. **Окружение** — версии Svelte, SvelteKit, MCP и модели, если они известны; не выдумывай отсутствующие версии.
+
+    Отчёт готов, когда сопровождающий может понять паттерн и ожидаемый результат без доступа к исходному проекту.
+
+    ## 3. Создай issue
+
+    Используй GitHub CLI, если он установлен и авторизован. Проверь с помощью `gh --version` и `gh auth status`. Всегда указывай `--repo sveltejs/ai-tools`, чтобы issue не попал в репозиторий проекта пользователя.
+
+    Поищи существующий отчёт о таком же паттерне:
+
+    ```sh
+    gh issue list --repo sveltejs/ai-tools --state all --search '<pattern keywords>' --limit 20
+    ```
+
+    Прочитай подходящие совпадения командой `gh issue view <number> --repo sveltejs/ai-tools`. Если issue уже описывает тот же пример и ожидаемое исправление, поделись ссылкой на него вместо создания дубля. Если закрытый issue якобы исправили, но на твоём примере ошибка осталась, опиши эту регрессию и сошлись на старый issue в новом отчёте.
+
+    Запиши тело issue во временный Markdown-файл с помощью инструмента записи файлов или конструкции heredoc в кавычках. Передай заголовок как надёжно экранированный аргумент и используй `--body-file`, чтобы фрагменты кода и обратные кавычки не интерпретировались оболочкой:
+
+    ```sh
+    gh issue create --repo sveltejs/ai-tools --title 'Autofixer: detect <incorrect pattern>' --body-file '<temporary-body-file>'
+    ```
+
+    Сохрани и передай возвращённый URL issue. Не выдумывай метки и исполнителей. Если создание не удалось, сообщи об ошибке и используй запасной вариант через браузер. Если результат неопределён (например, сетевой тайм-аут после отправки), проверь, не создан ли issue, прежде чем повторять.
+
+    ### Запасной вариант через браузер
+
+    Если `gh` недоступен, не авторизован или не может создать issue, сформируй URL для:
+
+    ```text
+    https://github.com/sveltejs/ai-tools/issues/new?title=<encoded-title>&body=<encoded-body>
+    ```
+
+    Закодируй каждое значение запроса с помощью `encodeURIComponent`, `URLSearchParams` или эквивалентного кодировщика URL; не подставляй необработанный Markdown прямо в URL. Открой его доступным инструментом браузера или системной командой открытия ссылок (`open` на macOS, `xdg-open` на Linux или `Start-Process` в PowerShell). Так откроется форма создания issue с уже заполненным черновиком, который пользователю остаётся отправить.
+
+    Если полный отчёт делает URL слишком длинным, заполни только заголовок и краткое резюме, а полное тело в Markdown передай пользователю для вставки. Если открыть браузер невозможно, дай в ответе кликабельный заполненный URL и тело.
+
+    Различай результаты: либо сообщи URL созданного или найденного issue, либо скажи, что форма с черновиком готова и пользователю остаётся её отправить. Затем вернись к исходной задаче пользователя.
     ````
   </TabItem>
 </Tabs>
