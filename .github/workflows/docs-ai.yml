@@ -1,0 +1,24 @@
+name: yuki-no-ai
+
+on:
+  schedule:
+    - cron: "0 0 */18 * *" # Every 18 days
+  workflow_dispatch:
+
+jobs:
+  yuki-no:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: Gumball12/yuki-no@v1
+        with:
+          access-token: ${{ secrets.GITHUB_TOKEN }}
+
+          head-repo: https://github.com/sveltejs/ai-tools
+          labels: ai
+
+          track-from: 5c3ad9bac30f332e3e539d0a36a2c7822c44def2
+
+          include: |
+            documentation/docs/**
+
+          release-tracking: false
