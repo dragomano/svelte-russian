@@ -67,7 +67,12 @@ export default defineConfig({
                 {
                   label: 'Справочник',
                   collapsed: true,
-                  items: [{ autogenerate: { directory: 'reference' } }],
+                  items: [
+                    { label: 'Ошибки компилятора', link: 'https://svelte.dev/docs/svelte/compiler-errors' },
+                    { label: 'Предупреждения компилятора', link: 'https://svelte.dev/docs/svelte/compiler-warnings' },
+                    { label: 'Ошибки рантайма', link: 'https://svelte.dev/docs/svelte/runtime-errors' },
+                    { label: 'Предупреждения рантайма', link: 'https://svelte.dev/docs/svelte/runtime-warnings' }
+                  ],
                 },
                 {
                   label: 'Обучающие статьи и ролики',
