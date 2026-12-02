@@ -202,13 +202,13 @@ mount(Scene, {
 
 ## Что поддерживается
 
-Компоненты с пользовательским рендерером поддерживают большую часть Svelte, включая руны, пропсы, [сниппеты](/template-syntax/snippet/), компоненты, [контекст](/runtime/context/), блоки [`{#if}`](/template-syntax/if/), [`{#each}`](/template-syntax/each/), [`{#key}`](/template-syntax/key/) и [`{#await}`](/template-syntax/await/), [`<svelte:boundary>`](/special-elements/svelte-boundary/), [`<svelte:element>`](/special-elements/svelte-element/), [привязки](/template-syntax/attach/), [выражения `await`](/template-syntax/await-expressions/) и `bind:` для компонентов.
+Компоненты с пользовательским рендерером поддерживают большую часть Svelte, включая руны, пропсы, [сниппеты](/template-syntax/snippet/), компоненты, [контекст](/runtime/context/), блоки [`{#if}`](/template-syntax/if/), [`{#each}`](/template-syntax/each/), [`{#key}`](/template-syntax/key/) и [`{#await}`](/template-syntax/await/), [`<svelte:boundary>`](/special-elements/svelte-boundary/), [`<svelte:element>`](/special-elements/svelte-element/), [привязки](/template-syntax/attach/), [выражения `await`](/template-syntax/await-expressions/), `bind:` для компонентов и `bind:this` для элементов (это даёт вам узел элемента рендерера).
 
 Атрибуты, включая `class`, `style`, `class:` и `style:`, передаются рендереру как атрибуты (см. [Написание рендерера](#написание-рендерера)). Атрибуты событий вроде `onclick` передаются в `addEventListener` рендерера.
 
 Некоторые возможности имеют смысл только вместе с DOM и вызывают ошибку компиляции в компонентах с пользовательским рендерером:
 
-- `bind:` для элементов
+- `bind:` для элементов, кроме `bind:this`
 - [переходы](https://svelte.dev/docs/svelte/transition) (`transition:`, `in:` и `out:`) и [анимации](https://svelte.dev/docs/svelte/animate) (`animate:`)
 - устаревшая директива [`on:`](https://svelte.dev/docs/svelte/legacy-on)
 - [`{@html ...}`](/template-syntax/html/)
