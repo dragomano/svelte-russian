@@ -9,16 +9,16 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/starlight": "^0.43.2",
-    "@astrojs/svelte": "^9.1.6",
-    "astro": "^7.4.13",
+    "@astrojs/starlight": "^0.43.3",
+    "@astrojs/svelte": "^9.1.7",
+    "astro": "^7.5.2",
     "sharp": "^0.35.6",
-    "starlight-links-validator": "^0.27.1",
+    "starlight-links-validator": "^0.27.2",
     "starlight-package-managers": "^0.13.1",
     "starlight-showcases": "^0.3.2",
     "starlight-sidebar-topics": "^0.9.0",
     "starlight-ui-tweaks": "^0.2.2",
-    "svelte": "^5.59.2",
+    "svelte": "^5.61.1",
     "typescript": "^7.0.2"
   }
 }
