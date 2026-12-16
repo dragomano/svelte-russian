@@ -102,3 +102,19 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 ```
 
 `$inspect.trace` принимает необязательный первый аргумент, который будет использоваться в качестве метки.
+
+## В шаблонах
+
+Вы также можете использовать `$inspect(...)` в отдельном выражении шаблона. Это полезно, чтобы отслеживать значения, доступные только внутри блока:
+
+```svelte
+// App.svelte
+<script>
+  let users = $state([{ firstname: 'Ада', lastname: 'Лавлейс' }]);
+</script>
+
+{#each users as user}
+  {$inspect(user)}
+  <h1>Привет, {user.firstname}!</h1>
+{/each}
+```
