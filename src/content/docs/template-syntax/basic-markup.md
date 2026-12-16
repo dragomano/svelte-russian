@@ -75,6 +75,8 @@ sidebar:
 -->
 ```
 
+Элементы формы (`<input>`, `<textarea>`, а начиная с 5.57.0 — `<select>`) принимают атрибуты `defaultValue` и `defaultChecked` (для флажков и переключателей) — они определяют, что происходит при [сбросе](https://svelte.dev/playground/untitled#H4sIAAAAAAAAE22PwWrDMAyGXyX8Z7PcQxIoe4Medpl3cByFhTlysOStofTdi9sEethJ4pf08ekKdguhwUiTy0E_XMhUOR6rPXj_Jv9DIwymOZCg-bxCt7WclADmAJzW9U1-KWjJBif0X-4jK7EKGrRTTEtv2Wo785q1KvudRRZKpbU4FB5OnYXjyNsSs1hU9etl8eksfFEd4sXiYEkexKd5eIHt_xyAIatGPgiJhNSiP5fa1s9hb7mtH7IwULooGk2Zbl8G6ubwN_OIZnJByMDJxv45N_BZNC5n4pESpX3ndgeZS_rqcgEAAA) формы.
+
 ## Свойства компонента
 
 По соглашению, значения, передаваемые компонентам, называются _свойствами_ или _пропсами_, а не _атрибутами_, которые являются особенностью DOM.
@@ -112,7 +114,7 @@ _Атрибуты с использованием оператора распр�
 
 При использовании атрибутов событий `ontouchstart` и `ontouchmove` обработчики являются [пассивными](https://developer.mozilla.org/ru/docs/Web/API/EventTarget/addEventListener#использование_пассивных_слушателей) для повышения производительности. Это значительно улучшает отзывчивость, позволяя браузеру немедленно прокручивать документ, а не ждать, вызовет ли обработчик события `event.preventDefault()`.
 
-В очень редких случаях, когда вам нужно предотвратить эти стандартные события, вы должны использовать [`on`](https://svelte.dev/docs/svelte/svelte-events#on) вместо этого (например, внутри действия).
+В очень редких случаях, когда вам нужно предотвратить эти стандартные события, вы должны использовать [`on`](https://svelte.dev/docs/svelte/svelte-events#on) вместо этого (например, внутри [привязки](/template-syntax/attach/)).
 
 ### Делегирование событий
 
