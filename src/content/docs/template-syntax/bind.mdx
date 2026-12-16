@@ -332,7 +332,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 
 ## `<audio>`
 
-Элементы `<audio>` имеют свой собственный набор привязок — пять двусторонних...
+Элементы `<audio>` имеют собственный набор привязок — пять двусторонних...
 
 - [`currentTime`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/currentTime)
 - [`playbackRate`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/playbackRate)
@@ -393,7 +393,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 
 ## Размеры
 
-Все видимые элементы имеют следующие привязки только для чтения, измеряемые с помощью `ResizeObserver`:
+Все видимые элементы имеют следующие привязки только для чтения, обновляемые с помощью [`ResizeObserver`](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver):
 
 - [`clientWidth`](https://developer.mozilla.org/en-US/docs/Web/API/Element/clientWidth)
 - [`clientHeight`](https://developer.mozilla.org/en-US/docs/Web/API/Element/clientHeight)
@@ -401,9 +401,32 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 - [`offsetHeight`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/offsetHeight)
 
 ```svelte
+// App.svelte
 <div bind:offsetWidth={width} bind:offsetHeight={height}>
   <Chart {width} {height} />
 </div>
+```
+
+Вы также можете привязываться к свойствам [`ResizeObserverEntry`](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserverEntry):
+
+- [`contentRect`](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserverEntry/contentRect) — объект `DOMRectReadOnly`, описывающий область содержимого, с `width` и `height` в CSS-пикселях
+- [`contentBoxSize`](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserverEntry/contentBoxSize) — размер области содержимого в CSS-пикселях
+- [`borderBoxSize`](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserverEntry/borderBoxSize) — размер области границы в CSS-пикселях, включая отступы и границы
+- [`devicePixelContentBoxSize`](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserverEntry/devicePixelContentBoxSize) — размер области содержимого в пикселях устройства, а не в CSS-пикселях
+
+Последние три — это массивы объектов [`ResizeObserverSize`](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserverSize) (массивы, потому что элемент может быть разделён на несколько колонок). У каждого объекта есть свойства `inlineSize` и `blockSize`, которые соответствуют направлению письма элемента: в горизонтальном письме они соответствуют ширине и высоте соответственно, в вертикальном — высоте и ширине. Для SVG-элементов они описывают ограничивающий прямоугольник в текущей системе координат — размер области содержимого и размер области границы совпадают.
+
+Эти привязки доступны только для чтения и будут равны `undefined` до первого уведомления, поэтому для чтения значений используйте опциональную цепочку:
+
+```svelte
+// App.svelte
+<script>
+  /** @type {ResizeObserverSize[] | undefined} */
+  let size = $state();
+</script>
+
+<div bind:contentBoxSize={size}>Измените размер окна, чтобы обновить размер этого элемента.</div>
+<p>inline: {size?.[0].inlineSize}px; block: {size?.[0].blockSize}px</p>
 ```
 
 :::note
